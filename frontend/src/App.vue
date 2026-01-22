@@ -1,47 +1,6 @@
 <template>
-  <div id="app">
-    <div class="login-container">
-      <form @submit.prevent="handleLogin">
-        <div class="h1-container">
-          <h1>Вход</h1>
-        </div>
-        <div class="form-group">
-          <label for="login">Почта:</label>
-          <input 
-            id="login"
-            v-model="loginForm.login" 
-            type="text" 
-            required
-            placeholder="Введите почту"
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="password">Пароль:</label>
-          <input 
-            id="password"
-            v-model="loginForm.password" 
-            type="password" 
-            required
-            placeholder="Введите пароль"
-          />
-        </div>
-          
-        <div class="form-actions">
-          <button type="submit" :disabled="loginLoading" class="confirm-btn">
-            {{ loginLoading ? 'Загрузка...' : 'Подтвердить' }}
-          </button>
-        </div>
-      </form>
-        
-      <div v-if="loginError" class="error-message">
-        {{ loginError }}
-      </div>
-
-      <div v-if="currentUser" class="success-message">
-        Привет, {{ currentUser.email }}!
-      </div>
-    </div>
+ <div id="app">
+    <router-view />
   </div>
 </template>
 
@@ -137,8 +96,15 @@ body {
 
 .login-form h1 {
   text-align: center;
+  margin-bottom: 30.9rem;
+  color: #333;
+}
+h1 {
+    text-align: center;
   margin-bottom: 3.9rem;
   color: #333;
+  gap: 2rem;
+  font-size: 64px;
 }
 
 .form-group {
